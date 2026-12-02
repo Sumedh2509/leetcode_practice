@@ -127,5 +127,29 @@ class Solution:
         return maxA
              
 
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
 
-        
+
+#the core idea was to use recurision 
+#you used a temp variable to store , sort of like linked list
+class Solution:
+    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+
+        #base case
+        if root == None:
+            return None 
+
+        temp = root.left #temporary variable 
+        root.left = root.right
+        root.right = temp 
+
+        #recursion
+        self.invertTree(root.left) 
+        self.invertTree(root.right)
+        return root
+
